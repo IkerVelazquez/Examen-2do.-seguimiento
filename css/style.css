@@ -1,0 +1,293 @@
+@font-face {
+    font-family: 'PixelArtFont';
+    src: url('../resources/pixel_art_font.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@keyframes arcadePulse {
+    0%, 100% { text-shadow: 0 0 16px rgba(255, 204, 0, 0.75), 0 0 30px rgba(255, 140, 0, 0.5); }
+    50% { text-shadow: 0 0 25px rgba(255, 204, 0, 1), 0 0 50px rgba(255, 140, 0, 0.8); }
+}
+
+@keyframes arcadeFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.95; }
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(circle at top, #1a1a1a 0%, #050505 50%, #000000 100%);
+    overflow: visible;
+    position: relative;
+    font-family: 'PixelArtFont', 'Courier New', Courier, monospace;
+    color: #f6f0e1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255,140,0,0.08) 2px, transparent 2px);
+    background-size: 100% 4px;
+    opacity: 0.4;
+    z-index: 0;
+    box-shadow: inset 0 0 100px rgba(255, 140, 0, 0.1);
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.game-wrapper {
+    position: relative;
+    width: 800px;
+    min-height: 600px;
+}
+
+.canvas-container {
+    width: 800px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border: 4px solid #ff8c00;
+    box-shadow: 
+        inset 0 0 60px rgba(255, 140, 0, 0.3), 
+        0 0 60px rgba(255, 140, 0, 0.5),
+        0 0 100px rgba(255, 100, 0, 0.3);
+    background: radial-gradient(circle at top, #2b1507 0%, #0d0805 100%);
+    margin: 0 auto;
+}
+
+canvas {
+    display: block;
+    background: #0d0805;
+    z-index: 1;
+    cursor: url('../resources/sight.png'), crosshair;
+    filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.5)) drop-shadow(0 0 60px rgba(255, 100, 0, 0.3));
+}
+
+.ui-panel,
+.brainiac-panel {
+    position: absolute;
+    top: 0;
+    width: 280px;
+    padding: 24px;
+    border: 3px solid #ff8c00;
+    border-radius: 16px;
+    background: rgba(5, 5, 5, 0.95);
+    box-shadow: 
+        0 0 40px rgba(255, 140, 0, 0.6), 
+        inset 0 0 20px rgba(255, 255, 255, 0.08),
+        inset 0 0 40px rgba(255, 140, 0, 0.15);
+    color: #f6f0e1;
+    line-height: 1.4;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2), 0 0 12px rgba(255, 140, 0, 0.3);
+}
+
+.ui-panel {
+    left: -360px;
+}
+
+.brainiac-panel {
+    right: -340px;
+    max-width: 320px;
+    text-align: left;
+}
+
+.brainiac-panel p {
+    margin: 0 0 16px;
+    line-height: 1.5;
+    font-size: 16px;
+    color: #dcdcdc;
+    letter-spacing: 0.5px;
+}
+
+.brainiac-logo-container {
+    position: absolute;
+    top: 340px;
+    right: -340px;
+    width: 280px;
+    display: flex;
+    justify-content: center;
+}
+
+.brainiac-logo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(255, 140, 0, 0.2);
+}
+
+.orange-text {
+    color: orange;
+    font-weight: bold;
+}
+
+.green-text {
+    color: #4cff4c;
+    font-weight: bold;
+}
+
+.purple-text {
+    color: #d27eff;
+    font-weight: bold;
+}
+
+.red-text {
+    color: #ff4c4c;
+    font-weight: bold;
+}
+
+.gold-text {
+    color: gold;
+    font-weight: bold;
+}
+.ui-panel h2,
+.brainiac-panel h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: #ffdd00;
+    text-align: center;
+    text-shadow: 
+        0 0 16px rgba(255, 204, 0, 0.9),
+        0 0 30px rgba(255, 140, 0, 0.7),
+        0 0 50px rgba(255, 100, 0, 0.4);
+    animation: arcadePulse 2s infinite;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 140, 0, 0.08);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 140, 0, 0.3);
+    box-shadow: inset 0 0 8px rgba(255, 140, 0, 0.1);
+}
+
+.stat-row span:first-child {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.stat-row span:last-child {
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 6px rgba(0, 255, 0, 0.5);
+}
+
+#resetButton,
+.menu-box button {
+    width: 100%;
+    background: linear-gradient(180deg, #ff8c00 0%, #d2691e 100%);
+    border: 3px solid #ffaa00;
+    color: #000;
+    padding: 14px 0;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.1s ease;
+    margin-top: 18px;
+    box-shadow: 
+        0 4px 0 #8B4513,
+        0 6px 12px rgba(0, 0, 0, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#resetButton:hover,
+.menu-box button:hover {
+    background: linear-gradient(180deg, #ffaa00 0%, #ff8c00 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 0 #8B4513,
+        0 8px 16px rgba(0, 0, 0, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+#resetButton:active,
+.menu-box button:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 #8B4513,
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 5;
+}
+
+.hidden {
+    display: none;
+}
+
+.menu-box {
+    background: rgba(10, 10, 10, 0.98);
+    border: 4px solid #ffaa00;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 420px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 
+        0 0 60px rgba(255, 140, 0, 0.6),
+        inset 0 0 30px rgba(255, 140, 0, 0.2),
+        0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.menu-box h1 {
+    margin: 0 0 20px;
+    font-size: 48px;
+    letter-spacing: 2px;
+    color: #ffdd00;
+    text-shadow: 
+        0 0 20px rgba(255, 204, 0, 0.9),
+        0 0 40px rgba(255, 140, 0, 0.7),
+        0 0 60px rgba(255, 100, 0, 0.4);
+    animation: arcadePulse 1.5s infinite;
+}
+
+.menu-box p {
+    margin: 0 0 30px;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #e0e0e0;
+}
+

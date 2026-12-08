@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainiac</title>
+    <link rel="icon" type="image/png" href="resources/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-wrapper">
+            <aside class="ui-panel">
+                <h2>BATALLA</h2>
+                <div class="stat-row"><span>Puntaje</span><span id="scoreValue">0</span></div>
+                <div class="stat-row"><span>Muertes</span><span id="killedValue">0</span></div>
+                <div class="stat-row"><span>Horda</span><span id="levelValue">1</span></div>
+                <div class="stat-row"><span>Vida</span><span id="healthValue">100</span></div>
+                <div class="stat-row"><span>Daño</span><span id="damageValue">25</span></div>
+                <div class="stat-row"><span>Zombis restantes</span><span id="remainingValue">10</span></div>
+                <div class="stat-row"><span>Daño enemigo</span><span id="enemyDamageValue">10</span></div>
+                <button id="resetButton">Reiniciar Juego</button>
+            </aside>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+            </div>
+
+            <aside class="brainiac-panel">
+                <h2>BRAINIAC</h2>
+                <p>Apunta con el cursor y <span class="orange-text">DISPARA</span> a los <span class="green-text">ZOMBIS</span> usando el click izquierdo.</p>
+                <p>pero cuidado, cada ronda será más difícil con enemigos mas <span class="purple-text">RÁPIDOS</span> y <span class="red-text">FUERTES</span>, podrás sobrevivir a este <span class="gold-text">APOCALIPSIS?</span></p>
+            </aside>
+            <div class="brainiac-logo-container">
+                <img src="resources/logo.png" alt="Brainiac Logo" class="brainiac-logo">
+            </div>
+        </div>
+    </div>
+
+    <div id="menuScreen" class="overlay">
+        <div class="menu-box">
+            <h1><span class="green-text">BRAINIAC</span></h1>
+            <p>Sobrevive a hordas interminables de enemigos antes de ser <span class = "red-text">¡DEBORADO!</span></p>
+            <button id="startButton">Start Game</button>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="overlay hidden">
+        <div class="menu-box">
+            <h1>Game Over</h1>
+            <p id="finalScoreText"></p>
+            <button id="restartButton">Reiniciar</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html></content>
+
